@@ -7,7 +7,7 @@ Version: 0.0.1
 Water Quality Predicted data model is intended to represent predictions of water quality at a certain water mass (river,  lake, sea, etc.) section
 ### Specification
 
-Link to the [interactive specification](https://swagger.lab.fiware.org/?url=https://smart-data-models.github.io/dataModel.WaterQuality/WaterQualityPredicted/swagger.yaml)
+Link to the [interactive specification](https://smart-data-models.github.io/data-models/swagger-viewer/?url=https://smart-data-models.github.io/dataModel.WaterQuality/WaterQualityPredicted/swagger.yaml)
 
 Link to the [specification](https://github.com/smart-data-models/dataModel.WaterQuality/blob/master/WaterQualityPredicted/doc/spec.md)
 

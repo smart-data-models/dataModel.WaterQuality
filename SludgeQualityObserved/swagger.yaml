@@ -1,52 +1,181 @@
 ---
 # Copyleft (c) 2022 Contributors to Smart Data Models initiative
-# 
-
-
-components:
-  schemas: 
-    SludgeQualityObserved: 
-      $ref: "https://smart-data-models.github.io/dataModel.WaterQuality/SludgeQualityObserved/model.yaml#/SludgeQualityObserved"
+# OpenAPI 3.2.1 description generated from model.yaml. Do not edit by hand.
+openapi: 3.2.1
+$self: https://smart-data-models.github.io/dataModel.WaterQuality/SludgeQualityObserved/swagger.yaml
 info:
-  description:  |
-    Sludge Quality data model is intended to represent sludge quality parameters.
   title: SludgeQualityObserved
-  version: "0.0.1"
-openapi: "3.0.0"
-
-paths: 
-  /ngsi-ld/v1/entities: 
-    get: 
-      description: "Retrieve a set of entities which matches a specific query from an NGSI-LD system"
-      parameters: 
-        - 
-          in: query
-          name: type
-          required: true
-          schema: 
-            enum: 
-              - SludgeQualityObserved
-            type: string
-      responses: 
-        ? "200"
-        : 
-          content: 
-            application/ld+json: 
-              examples: 
-                keyvalues: 
-                  summary: "Key-Values Pairs"
-                  value: 
-                    - 
-                      $ref: "https://smart-data-models.github.io/dataModel.WaterQuality/SludgeQualityObserved/examples/example.json"
-                normalized: 
-                  summary: "Normalized NGSI-LD"
-                  value: 
-                    - 
-                      $ref: "https://smart-data-models.github.io/dataModel.WaterQuality/SludgeQualityObserved/examples/example-normalized.jsonld"
+  description: Sludge Quality data model is intended to represent sludge quality parameters.
+  version: 0.0.1
+externalDocs:
+  description: SludgeQualityObserved data model
+  url: https://github.com/smart-data-models/dataModel.WaterQuality/tree/master/SludgeQualityObserved
+tags:
+- name: ngsi-ld
+  summary: NGSI-LD
+  description: NGSI-LD Linked-data Format
+paths:
+  /ngsi-ld/v1/entities:
+    get:
+      operationId: getSludgeQualityObservedEntities
+      description: Retrieve a set of entities which matches a specific query from an NGSI-LD system
+      tags:
+      - ngsi-ld
+      parameters:
+      - in: query
+        name: type
+        required: true
+        schema:
+          type: string
+          enum:
+          - SludgeQualityObserved
+      responses:
+        '200':
           description: OK
-      tags: 
-        - ngsi-ld
-tags: 
-  - 
-    description: "NGSI-LD Linked-data Format"
-    name: ngsi-ld
+          content:
+            application/ld+json:
+              schema:
+                type: array
+                items:
+                  anyOf:
+                  - $ref: '#/components/schemas/SludgeQualityObserved'
+                  - description: 'Normalized NGSI-LD entity: every attribute is an object with its NGSI-LD type'
+                    type: object
+                    required:
+                    - id
+                    - type
+              examples:
+                keyvalues:
+                  summary: Key-Values Pairs
+                  description: 'Source: https://smart-data-models.github.io/dataModel.WaterQuality/SludgeQualityObserved/examples/example.jsonld'
+                  value:
+                  - id: urn:ngsi-ld:SludgeQualityObserved:sludgequalityobserved:Venice:D1
+                    type: SludgeQualityObserved
+                    dateObserved: '2023-07-02T10:30:00Z'
+                    location:
+                      coordinates:
+                      - 45.5197
+                      - 12.19351
+                      type: Point
+                    pH: 7.5
+                    N-TOT: 0.063
+                    P-TOT: 0.024
+                    K-TOT: 0.002
+                    C-ORG: 0.397
+                    PCB: 0.0
+                    As: 33.4
+                    B: 50.8
+                    Be: 0.3
+                    Cd: 2.7
+                    Cr: 46.7
+                    Cr-VI: 0.05
+                    Cu: 264.8
+                    Hg: 1.6
+                    Ni: 33.1
+                    Se: 4.1
+                    Zn: 924.8
+                    IPA: 1.6
+                    toluene: 0.0
+                    AOX: 500.0
+                    DEHP: 100.0
+                    C10-C40: 5483.0
+                    salmonella: 100
+                    faecal-coliforms: 10000
+                    '@context':
+                    - https://raw.githubusercontent.com/smart-data-models/incubated/SMARTWATER/SludgeQualityObserved/master/context.jsonld
+                normalized:
+                  summary: Normalized NGSI-LD
+                  description: 'Source: https://smart-data-models.github.io/dataModel.WaterQuality/SludgeQualityObserved/examples/example-normalized.jsonld'
+                  value:
+                  - id: urn:ngsi-ld:SludgeQualityObserved:sludgequalityobserved:Venice:D1
+                    type: SludgeQualityObserved
+                    dateObserved:
+                      type: Property
+                      value:
+                        '@type': DateTime
+                        '@value': '2023-07-02T10:30:00Z'
+                    location:
+                      type: GeoProperty
+                      value:
+                        type: Point
+                        coordinates:
+                        - 45.5197
+                        - 12.19351
+                    pH:
+                      type: Property
+                      value: 7.5
+                    N-TOT:
+                      type: Property
+                      value: 0.063
+                    P-TOT:
+                      type: Property
+                      value: 0.024
+                    K-TOT:
+                      type: Property
+                      value: 0.002
+                    C-ORG:
+                      type: Property
+                      value: 0.397
+                    PCB:
+                      type: Property
+                      value: 0.0
+                    As:
+                      type: Property
+                      value: 33.4
+                    B:
+                      type: Property
+                      value: 50.8
+                    Be:
+                      type: Property
+                      value: 0.3
+                    Cd:
+                      type: Property
+                      value: 2.7
+                    Cr:
+                      type: Property
+                      value: 46.7
+                    Cr-VI:
+                      type: Property
+                      value: 0.05
+                    Cu:
+                      type: Property
+                      value: 264.8
+                    Hg:
+                      type: Property
+                      value: 1.6
+                    Ni:
+                      type: Property
+                      value: 33.1
+                    Se:
+                      type: Property
+                      value: 4.1
+                    Zn:
+                      type: Property
+                      value: 924.8
+                    IPA:
+                      type: Property
+                      value: 1.6
+                    toluene:
+                      type: Property
+                      value: 0.0
+                    AOX:
+                      type: Property
+                      value: 500.0
+                    DEHP:
+                      type: Property
+                      value: 100.0
+                    C10-C40:
+                      type: Property
+                      value: 5483.0
+                    salmonella:
+                      type: Property
+                      value: 100
+                    faecal-coliforms:
+                      type: Property
+                      value: 10000
+                    '@context':
+                    - https://uri.etsi.org/ngsi-ld/v1/ngsi-ld-core-context.jsonld
+components:
+  schemas:
+    SludgeQualityObserved:
+      $ref: https://smart-data-models.github.io/dataModel.WaterQuality/SludgeQualityObserved/model.yaml#/SludgeQualityObserved
