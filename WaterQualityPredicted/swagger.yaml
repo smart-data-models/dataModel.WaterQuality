@@ -1,52 +1,126 @@
 ---
 # Copyleft (c) 2022 Contributors to Smart Data Models initiative
-# 
-
-
-components:
-  schemas: 
-    WaterQualityPredicted: 
-      $ref: "https://smart-data-models.github.io/dataModel.WaterQuality/WaterQualityPredicted/model.yaml#/WaterQualityPredicted"
+# OpenAPI 3.2.1 description generated from model.yaml. Do not edit by hand.
+openapi: 3.2.1
+$self: https://smart-data-models.github.io/dataModel.WaterQuality/WaterQualityPredicted/swagger.yaml
 info:
-  description:  |
-    Water Quality Predicted data model is intended to represent predictions of water quality at a certain water mass (river,  lake, sea, etc.) section
   title: WaterQualityPredicted
-  version: "0.0.1"
-openapi: "3.0.0"
-
-paths: 
-  /ngsi-ld/v1/entities: 
-    get: 
-      description: "Retrieve a set of entities which matches a specific query from an NGSI-LD system"
-      parameters: 
-        - 
-          in: query
-          name: type
-          required: true
-          schema: 
-            enum: 
-              - WaterQualityPredicted
-            type: string
-      responses: 
-        ? "200"
-        : 
-          content: 
-            application/ld+json: 
-              examples: 
-                keyvalues: 
-                  summary: "Key-Values Pairs"
-                  value: 
-                    - 
-                      $ref: "https://smart-data-models.github.io/dataModel.WaterQuality/WaterQualityPredicted/examples/example.json"
-                normalized: 
-                  summary: "Normalized NGSI-LD"
-                  value: 
-                    - 
-                      $ref: "https://smart-data-models.github.io/dataModel.WaterQuality/WaterQualityPredicted/examples/example-normalized.jsonld"
+  description: Water Quality Predicted data model is intended to represent predictions of water quality at a certain water mass (river,  lake, sea, etc.) section
+  version: 0.0.1
+externalDocs:
+  description: WaterQualityPredicted data model
+  url: https://github.com/smart-data-models/dataModel.WaterQuality/tree/master/WaterQualityPredicted
+tags:
+- name: ngsi-ld
+  summary: NGSI-LD
+  description: NGSI-LD Linked-data Format
+paths:
+  /ngsi-ld/v1/entities:
+    get:
+      operationId: getWaterQualityPredictedEntities
+      description: Retrieve a set of entities which matches a specific query from an NGSI-LD system
+      tags:
+      - ngsi-ld
+      parameters:
+      - in: query
+        name: type
+        required: true
+        schema:
+          type: string
+          enum:
+          - WaterQualityPredicted
+      responses:
+        '200':
           description: OK
-      tags: 
-        - ngsi-ld
-tags: 
-  - 
-    description: "NGSI-LD Linked-data Format"
-    name: ngsi-ld
+          content:
+            application/ld+json:
+              schema:
+                type: array
+                items:
+                  anyOf:
+                  - $ref: '#/components/schemas/WaterQualityPredicted'
+                  - description: 'Normalized NGSI-LD entity: every attribute is an object with its NGSI-LD type'
+                    type: object
+                    required:
+                    - id
+                    - type
+              examples:
+                keyvalues:
+                  summary: Key-Values Pairs
+                  description: 'Source: https://smart-data-models.github.io/dataModel.WaterQuality/WaterQualityPredicted/examples/example.jsonld'
+                  value:
+                  - id: 1024e64a-0283-472c-9b62-dbf77291503e
+                    type: WaterQualityPredicted
+                    dateCreated: '2022-05-27T10:00:00Z'
+                    datePredicted: '2022-05-20T14:00:00'
+                    expiryDate: '2022-05-21T14:00:00'
+                    location:
+                      type: Point
+                      coordinates:
+                      - 48.9159
+                      - 2.21228
+                    predictions:
+                      value:
+                      - percentile: '2.5'
+                        prediction: 0.3
+                      - percentile: '50'
+                        prediction: 0.3
+                      - percentile: '90'
+                        prediction: 0.3
+                      - percentile: '95'
+                        prediction: 0.3
+                      - percentile: '97.5'
+                        prediction: 0.3
+                    waterQualityPredictionValue: Excellent
+                    '@context':
+                    - https://raw.githubusercontent.com/smart-data-models/dataModel.WaterQuality/master/context.jsonld
+                normalized:
+                  summary: Normalized NGSI-LD
+                  description: 'Source: https://smart-data-models.github.io/dataModel.WaterQuality/WaterQualityPredicted/examples/example-normalized.jsonld'
+                  value:
+                  - id: 1024e64a-0283-472c-9b62-dbf77291503e
+                    type: WaterQualityPredicted
+                    dateCreated:
+                      type: Property
+                      value:
+                        '@type': DateTime
+                        '@value': '2022-05-27T10:00:00Z'
+                    datePredicted:
+                      type: Property
+                      value:
+                        '@type': DateTime
+                        '@value': '2022-05-20T14:00:00'
+                    expiryDate:
+                      type: Property
+                      value:
+                        '@type': DateTime
+                        '@value': '2022-05-21T14:00:00'
+                    location:
+                      type: GeoProperty
+                      value:
+                        type: Point
+                        coordinates:
+                        - 48.9159
+                        - 2.21228
+                    predictionValues:
+                      type: Property
+                      value:
+                      - percentile: '2.5'
+                        prediction: 0.3
+                      - percentile: '50'
+                        prediction: 0.3
+                      - percentile: '90'
+                        prediction: 0.3
+                      - percentile: '95'
+                        prediction: 0.3
+                      - percentile: '97.5'
+                        prediction: 0.3
+                    waterQualityPredictionValue:
+                      type: Property
+                      value: Excellent
+                    '@context':
+                    - https://raw.githubusercontent.com/smart-data-models/dataModel.WaterQuality/master/context.jsonld
+components:
+  schemas:
+    WaterQualityPredicted:
+      $ref: https://smart-data-models.github.io/dataModel.WaterQuality/WaterQualityPredicted/model.yaml#/WaterQualityPredicted
